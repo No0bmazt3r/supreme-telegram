@@ -1,0 +1,61 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "jsonExample",
+        "jsonExample": "{\n  \"alert_type\": \"IRRIGATION\",\n  \"field\": \"Block A\",\n  \"issue\": \"Soil moisture at 18% during panicle initiation\",\n  \"action\": \"Irrigate immediately to raise moisture above 85%\",\n  \"message\": \"🌾 IRRIGATION ALERT — Block A — critical drought risk\"\n}"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "807ba2d2-c084-45f7-90e3-085db28dbcc4",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "chatId": "=-1003999795219",
+        "text": "=🚨 <b>URGENT {{ $json.alert_type }} ALERT</b> 🚨\n\n📍 <b>Field:</b> {{ $json.field }}\n\n⚠️ <b>Issue</b>\n<blockquote>{{ $json.issue }}</blockquote>\n\n💧 <b>Action Required</b>\n<blockquote>{{ $json.action }}</blockquote>\n\n📊 Urgency: <b>⛔ CRITICAL</b>",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "2f412519-82d9-450b-8df1-6d204b46682a",
+      "name": "Send a text message",
+      "webhookId": "d8369ed7-1041-4574-9c6b-4f6ee3996a57",
+      "credentials": {
+        "telegramApi": {
+          "id": "KIjZksAIGDf2dGWw",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e01d2ebadacaa85b3f9f3eb7fc8149023c8cf8707dcbad1ff92abd022d633c54"
+  }
+}

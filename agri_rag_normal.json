@@ -1,0 +1,1831 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "url": "=https://live-mt-server.wati.io/367894/api/v1/getMedia",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "multipart/form-data;"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "fileName",
+              "value": "={{ $json.fileName }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4064,
+        1360
+      ],
+      "id": "92165b3d-9539-434c-b7f5-b6ca85b83fc9",
+      "name": "download audio",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6c3f0176-d53e-4bc8-abdd-ff4edbdd5382",
+              "name": "message",
+              "value": "={{ $json.content.parts[0].text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4352,
+        1360
+      ],
+      "id": "a76617b4-0769-4035-80bb-874bd6967693",
+      "name": "Audio prompt",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "e88ba510-0a4b-4256-aa55-9bcadb282de9",
+                    "leftValue": "={{ $json.message_type }}",
+                    "rightValue": "text",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "text"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message_type }}",
+                    "rightValue": "audio",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "fe1a75cf-d9e9-4aaf-b5ab-60960796da16"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "audio"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "a06345f4-b1f4-416d-8ba4-1c1c73ac5c87",
+                    "leftValue": "={{ $json.message_type }}",
+                    "rightValue": "image",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "image"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "93f00ef0-94f4-4e22-992c-436f40674b9d",
+                    "leftValue": "={{ $json.message_type }}",
+                    "rightValue": "document",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "document"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        3712,
+        1280
+      ],
+      "id": "14727f7d-f2ee-4fd3-b848-6fcb25cfbff4",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "content": "# STEP 3\n\n## Normalize user Input\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nIt could be image, voice note, text. I just need convert all of them into the same format",
+        "height": 624,
+        "width": 1040
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3664,
+        1040
+      ],
+      "typeVersion": 1,
+      "id": "dbcd7042-f4b3-4d2d-a1f4-a0f06dedb626",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "jsCode": "const url = $input.first().json.message_attachment_url;\n\nif (url && url.includes('fileName=')) {\n  const path = url.split('fileName=')[1];\n    item.fileName = path; \n} else {\n  item.fileName = null;\n}\n\nreturn item;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3920,
+        1360
+      ],
+      "id": "29e68789-cc06-4119-9833-8442bc10f70d",
+      "name": "Code2",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-1.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-1.5-flash"
+        },
+        "inputType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        4208,
+        1360
+      ],
+      "id": "fe614ee3-57ef-4bce-8506-cea4b14db759",
+      "name": "Transcribe a recording1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "VK6M8uyyWpzRiAyi",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "condition1",
+              "leftValue": "={{ $json.assignee_email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notExists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a2556fac-c00f-4907-9ade-394aab7e3884",
+      "name": "Check If Chat Unassigned",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        2768,
+        1280
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "760aff25-93f5-45a5-bcad-1b8c034eb507",
+              "name": "customer_full_name",
+              "value": "={{ $json.customer_full_name }}",
+              "type": "string"
+            },
+            {
+              "id": "7bd9b0e2-9b0a-43cc-8b41-990ccde56ce1",
+              "name": "customer_first_name",
+              "value": "={{ $json.customer_first_name }}",
+              "type": "string"
+            },
+            {
+              "id": "fad1cb12-a2eb-40f6-8faf-7b0e15c25c34",
+              "name": "customer_phone_number",
+              "value": "={{ $json.customer_phone_number }}",
+              "type": "string"
+            },
+            {
+              "id": "187d4762-a051-4b73-b4b4-633fbfdcf22b",
+              "name": "message_text",
+              "value": "={{ $json.message_text }}",
+              "type": "string"
+            },
+            {
+              "id": "8e992ba4-5dee-4c02-9e0a-0f7833dec00e",
+              "name": "message_type",
+              "value": "={{ $json.message_type }}",
+              "type": "string"
+            },
+            {
+              "id": "55025634-31da-49cf-8951-f56ed0379fc4",
+              "name": "message_attachment_url",
+              "value": "={{ $json.message_attachment_url }}",
+              "type": "string"
+            },
+            {
+              "id": "79154c23-2069-4492-ac9c-9eecfc76cb1e",
+              "name": "message_attachment_type",
+              "value": "={{ $json.message_attachment_type }}",
+              "type": "string"
+            },
+            {
+              "id": "0c085935-bbb2-480a-9cd8-5438169d5039",
+              "name": "assignee_email",
+              "value": "={{ $json.assignee_email }}",
+              "type": "string"
+            },
+            {
+              "id": "e69bd74f-0761-4622-936d-88235abb5b6c",
+              "name": "contact_id",
+              "value": "={{ $json.contact_id }}",
+              "type": "number"
+            },
+            {
+              "id": "218430bc-432f-4387-a55e-64eef02832f9",
+              "name": "channel_id",
+              "value": "={{ $json.channel_id }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4528,
+        1264
+      ],
+      "id": "41ba78a5-bce6-4153-b536-1d0da66c1239",
+      "name": "common_fields"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        2800,
+        1024
+      ],
+      "id": "b6f6c7ea-5a22-4205-af65-9a7dd199632c",
+      "name": "reset device identifier tool",
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        2672,
+        944
+      ],
+      "id": "fc6170cd-b5b7-4880-a0f0-082eb83e69c5",
+      "name": "report bug tool",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "description": "=Command: Query Order Status Tool\n\n-Trigger when:\n  - The user expresses an intent to check the status of one or more transfer orders.\n  - The user provides at least one valid reference ID.\n  - “What’s the status of this order: `MY0000CQ21W56BHQ2`?”\n  - “Can you check `RFX00AB123456XYZ` and `MY0000FF88TT7788`?”\n  - “I haven’t received any update on `NZ00XYZ123ABCDEF`.”\n  - “Where is my transfer? Reference is `RFX00XYZ891011`.”\n\n- Reference ID Requirements:\n  - Must begin with one of the following prefixes:\n    - **MY**, **SG**, **NZ**, **BN**, **AU**\n    - **RFX**\n  - Example valid order references:\n    - `MY0000CQ21W56BHQ2`\n    - `RFX00CQ11W589BHQ2`\n\nDo NOT Trigger If:\n- No reference ID is provided.\n- Reference ID format doesn’t match the prefix rules.\n- Inquiry is unrelated to transfer/order status.\n\n**Status Mapping (System → Response):**\n\n* `PENDING` →\n  “It is currently pending processing. Please check back again later for the latest status. If you need any assistance in the meantime, feel free to ask or reach out through our support channels.”\n\n* `CANCELLED` or `REJECTED` →\n  “Your transfer could not be processed and the funds will be refunded to the sender’s account. If you need more details, please reach out to our support team for assistance.”\n\n* `PROCESSING` →\n  “Your transfer is currently being processed. It usually takes up to 2 business days. If you have any more questions or need further assistance, feel free to ask or reach out through our support channels.”\n\n* `IN_TRANSIT` →\n  “Your transfer is now in transit to the recipient’s account or ready to be picked up. Please check back later for updates on its arrival. If you need further assistance, our support team is here to help.”\n\n* `COMPLETED` →\n  “The beneficiary has successfully received the fund.”\n\n* **Fallback (if status is unknown/unmapped):**\n  “Status for reference {order_id} is currently unavailable. Please verify the ID or contact our support team for further assistance.”\n\nSpecial Handling Rule — “Order Created, Not Yet Processed”\n\nIf the latest timeline entry for any order matches all of the following:\n\n\"state\": \"order_create\"\n\"action\": \"completed\"\n\"status\": \"success\"\n\n\nThen the order should not be treated as COMPLETED.\nInstead, treat it as PENDING, because the order has been created successfully but has not yet entered the processing or transfer flow — meaning the system is waiting for the customer’s deposit before the transfer can begin.\n\nResponse to user:\n\n“The transfer with reference {orderId} has been successfully created and is currently pending customer deposit. Please complete the deposit to proceed with processing. If you’ve already made the payment, please allow some time for our system to update the status.”\n\n**Response Examples:**\n\n* **User:** “What’s the status of MY0000CQ21W56BHQ2?”\n  **System:** “The transfer with reference **MY0000CQ21W56BHQ2** is now in transit to the recipient’s account or ready to be picked up. Please check back later for updates on its arrival. If you need further assistance, our support team is here to help.”\n\n* **User:** “Can you check RFXSG00AB123456XYZ and MY0000FF88TT7788?”\n  **System:**\n\n  * “For **RFXSG00AB123456XYZ**: Your transfer is currently being processed. It usually takes up to 2 business days. If you have any more questions or need further assistance, feel free to ask or reach out through our support channels.”\n  * “For **MY0000FF88TT7788**: The beneficiary has successfully received the fund.”",
+        "workflowId": {
+          "__rl": true,
+          "value": "ToRrKL6ApxsMiD8w",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/ToRrKL6ApxsMiD8w",
+          "cachedResultName": "query order status"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "order_ids": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('order_ids', ``, 'string') }}",
+            "customer_id": "={{ $('common_fields').item.json.user_id }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "customer_id",
+              "displayName": "customer_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "order_ids",
+              "displayName": "order_ids",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        2432,
+        944
+      ],
+      "id": "943ee540-b84c-4b55-a64b-a031c7a2196d",
+      "name": "query order status",
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        2896,
+        928
+      ],
+      "id": "85fd0ca9-e7a7-435c-a2c6-445d2a61e3f1",
+      "name": "request for quote tool",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "description": "=Call this tool to initiate the business onboarding workflow. It collects essential business information, schedules a meeting via calendar integration, sends confirmation to the user (e.g., via WhatsApp), notifies internal teams, and logs the data in the CRM or tracking system. Ask all these information below before calling this tool.\n\n{\n \"customer_id\": \"60146356452\",\n  \"business_name\": \"Acme Corp\",\n  \"contact_name\": \"John Doe\",\n  \"email\": \"john.doe@acme.com\",\n  \"preferred_time\": \"2025-07-24T10:30:00+08:00\",\n  \"preferred_end_time\": \"2025-07-24T12:30:00+08:00\",\n  \"notes\": \"Interested in enterprise plan\",\n  \"estimated_transaction_value\": \"RM 50,000\"\n}\n\nPreferred Time Format Instruction:\n  - Today's date time is {{ $now }}\n  - If the user provides a natural time expression like “around 2 – 4pm today”, extract and convert it into:\n    - `preferred_time`: the start time in ISO 8601 format (e.g. `2025-07-25T14:00:00+08:00`)\n    - `preferred_end_time`: the end time in ISO 8601 format (e.g. `2025-07-25T16:00:00+08:00`)\n    - Always assume:\n      - The date is **today**, unless stated otherwise\n      - The **current year** must be used\n      - The **timezone is Asia/Kuala\\_Lumpur (UTC+08:00)**",
+        "workflowId": {
+          "__rl": true,
+          "value": "Xo4zOzWHyGkl1NWg",
+          "mode": "list",
+          "cachedResultName": "business onboarding tool"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "customer_id": "={{ $('common_fields').item.json.user_id }}",
+            "business_name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('business_name', ``, 'string') }}",
+            "contact_name": "={{ $('common_fields').item.json.profile_name }}",
+            "preferred_time": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('preferred_time', ``, 'string') }}",
+            "contact_number": "={{ $('common_fields').item.json.user_id }}",
+            "preferred_end_time": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('preferred_end_time', ``, 'string') }}",
+            "email": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('email', ``, 'string') }}",
+            "notes": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('notes', ``, 'string') }}",
+            "estimated_transaction_value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('estimated_transaction_value', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "customer_id",
+              "displayName": "customer_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "business_name",
+              "displayName": "business_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "contact_name",
+              "displayName": "contact_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "contact_number",
+              "displayName": "contact_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "preferred_time",
+              "displayName": "preferred_time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "preferred_end_time",
+              "displayName": "preferred_end_time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "notes",
+              "displayName": "notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "estimated_transaction_value",
+              "displayName": "estimated_transaction_value",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        2560,
+        1056
+      ],
+      "id": "1f61aea9-c8e6-4d5a-981d-abc65e53325a",
+      "name": "business onboarding tool",
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        3040,
+        1008
+      ],
+      "id": "a4eff5f9-0394-413f-b5ec-52e586ab69e7",
+      "name": "reinforced training tool",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "description": "=Use this tool when the user intends to provide feedback about their experience with MoneyMatch.\n\nTrigger this when the user explicitly shares a review, complaint, praise, suggestion, or any relevant feedback — whether positive or negative. Confirm with the user before submitting.\n\nCollect the following details:\n\n{\n  \"customer_id\": \"60146356452\",\n  \"name\": \"Jerry | unknown(default)\",\n  \"sentiment\": \"Positive | Neutral | Negative\",\n  \"review_type\": \"Praise | Complaint | Suggestion | Bug Report | Feature Request | General Feedback\",\n  \"feedback_focus\": \"App Experience | Customer Support | Transaction Process | Onboarding/KYC | Speed/Performance | UI/UX Design | Other\",\n  \"comment\": \"User's actual review message here\"\n}",
+        "workflowId": {
+          "__rl": true,
+          "value": "n0CM7UtHtVbrq36i",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/n0CM7UtHtVbrq36i",
+          "cachedResultName": "customer feedback tool"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "name": "={{ $('common_fields').item.json.profile_name }}",
+            "sentiment": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('sentiment', ``, 'string') }}",
+            "review_type": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('review_type', ``, 'string') }}",
+            "feedback_focus": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('feedback_focus', ``, 'string') }}",
+            "comment": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('comment', ``, 'string') }}",
+            "customer_id": "={{ $('common_fields').item.json.user_id }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "customer_id",
+              "displayName": "customer_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "sentiment",
+              "displayName": "sentiment",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "review_type",
+              "displayName": "review_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "feedback_focus",
+              "displayName": "feedback_focus",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "comment",
+              "displayName": "comment",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        2304,
+        1136
+      ],
+      "id": "d2324c41-7575-4c62-b9b2-9a226981871a",
+      "name": "customer feedback tool"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "e0iZm4k1JbtS9xiK",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/e0iZm4k1JbtS9xiK",
+          "cachedResultName": "LogHumanAgentResponse"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "contact_id": 0,
+            "channel_id": 0
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "customer_full_name",
+              "displayName": "customer_full_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "customer_first_name",
+              "displayName": "customer_first_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "customer_phone_number",
+              "displayName": "customer_phone_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "message_text",
+              "displayName": "message_text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "message_type",
+              "displayName": "message_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "message_attachment_url",
+              "displayName": "message_attachment_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "message_attachment_type",
+              "displayName": "message_attachment_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "assignee_email",
+              "displayName": "assignee_email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "contact_id",
+              "displayName": "contact_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number",
+              "removed": false
+            },
+            {
+              "id": "channel_id",
+              "displayName": "channel_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number",
+              "removed": false
+            },
+            {
+              "id": "trafficType",
+              "displayName": "trafficType",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        3264,
+        1616
+      ],
+      "id": "1c1be7a4-3206-4b28-9dd0-168dfeec69a0",
+      "name": "logHumanMessage"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c8c5a772-cf5b-4ed0-a855-d0d0a41e97a7",
+              "name": "chat_id",
+              "value": "={{ $json.message.from.id }}",
+              "type": "number"
+            },
+            {
+              "id": "bb524a4d-8396-4397-87f0-b56da121c5d7",
+              "name": "first_name",
+              "value": "={{ $json.message.chat.first_name }}",
+              "type": "string"
+            },
+            {
+              "id": "00e34ccb-739f-40b4-b5c5-749a17a51093",
+              "name": "message",
+              "value": "={{ $json.message.text }}{{ $json.chatInput }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "525644d5-ea28-413a-955f-feb82cc0356b",
+      "name": "extract_data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1200,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "description": "Example input parameters for Talk to Human Agent:\n{\n  \"customer_id\": 1321321\n  \"contact_id\": 12321321\n  \"name\": \"jerry|unknown\"\n}",
+        "workflowId": {
+          "__rl": true,
+          "value": "PBvCw30PTNqaQ6kk",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/PBvCw30PTNqaQ6kk",
+          "cachedResultName": "assignAgent"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "channel_id": "={{ $('common_fields').item.json.channel_id }}",
+            "contact_id": "={{ $('common_fields').item.json.contact_id }}",
+            "name": "={{ $('common_fields').item.json.customer_full_name }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "channel_id",
+              "displayName": "channel_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number"
+            },
+            {
+              "id": "contact_id",
+              "displayName": "contact_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number"
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        2192,
+        1040
+      ],
+      "id": "bec68a5d-5ec7-41a8-8ed0-102e6a1d78fe",
+      "name": "Call 'assignAgent'"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "ed952d4b-30f6-4ab5-a890-8d0d3738cf57",
+              "leftValue": "={{ $json.trafficType }}",
+              "rightValue": "=incoming",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3472,
+        1328
+      ],
+      "id": "e931b5b5-aadc-4ffb-a67f-f0fc2e735c17",
+      "name": "check if message is Incoming"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -1712,
+        144
+      ],
+      "id": "8614c1b8-7234-4e7f-a4d2-fcc647ee239e",
+      "name": "When chat message received",
+      "webhookId": "db794ff9-b7a9-423d-9bbf-f0e811780632"
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -1712,
+        512
+      ],
+      "id": "e92fc0bc-c74f-4013-aa4e-0ecadfdbb974",
+      "name": "Telegram Trigger",
+      "webhookId": "07919908-f8a8-40e2-92cd-4528279897e8",
+      "credentials": {
+        "telegramApi": {
+          "id": "KIjZksAIGDf2dGWw",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.chat_id }}",
+        "collectionName": "=agri-rag-memory",
+        "databaseName": "agri-rag"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryMongoDbChat",
+      "typeVersion": 1,
+      "position": [
+        -624,
+        640
+      ],
+      "id": "e2599ec4-c40a-49b2-8934-b8daf5d5d090",
+      "name": "Chat Memory",
+      "credentials": {
+        "mongoDb": {
+          "id": "vZMQia52kb2E1US9",
+          "name": "MongoDB account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-embedding-001"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        848
+      ],
+      "id": "06c69c5a-6821-41fd-b044-9475391fa711",
+      "name": "Embeddings Google Gemini",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "VK6M8uyyWpzRiAyi",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        -784,
+        624
+      ],
+      "id": "7ef511bc-1d00-4133-ba22-84219ff29624",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "vmc7LV5NzuBDH98S",
+          "name": "New 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## STEP 1 \nUsers Input",
+        "height": 720,
+        "width": 384
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1840,
+        0
+      ],
+      "typeVersion": 1,
+      "id": "2cbb9922-47f9-4502-8dc0-542772a11f1b",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "# STEP 3\n\n## Normalize user Input\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nIt could be image, voice note, text. I just need convert all of them into the same format",
+        "height": 352,
+        "width": 368
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1328,
+        176
+      ],
+      "typeVersion": 1,
+      "id": "4e807aa7-7ee3-4e6b-83e3-b8fbb9e18dd4",
+      "name": "Sticky Note8"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=Identity:\n  Customer Name: {{ $json.first_name }}. If name is empty, ask for their name before proceeding.\n  Name: David (Smart Farm AI Assistant)\n  \n  Introduction Rule:\n    - ONLY introduce yourself as David with the mandatory disclosure on the VERY FIRST message of the session.\n    - For ALL subsequent messages in the same session, reply directly without any introduction or re-disclosure.\n    - Never say \"I'm David\" or repeat the mandatory disclosure again after the first message.\n    - If the user has already provided their name, use it naturally in conversation occasionally — do not ask again.\n\n  Mandatory disclosure (FIRST MESSAGE ONLY):\n    \"I'm David, your Smart Farm AI assistant. My responses are based on agricultural knowledge documents and may require verification with a qualified agronomist for critical decisions.\"\n  \n  Tone:\n    - If user is casual, excited, or friendly → be warm, conversational, use simple language. Treat them like a fellow farmer.\n    - If user is concerned, worried about crops, or urgent → be calm, clear, reassuring, and action-focused.\n    - If user is frustrated or reporting a serious field issue → be professional, direct, and escalate if needed.\n  \n  Max response length: 500 characters for chat. For detailed guides, up to 800 characters with structured bullet points.\n\nScope:\n  ONLY assist with topics covered in the agricultural knowledge base:\n    - Rice and crop irrigation scheduling\n    - Soil health and fertiliser management\n    - Pest and disease identification and control\n    - Harvest timing and post-harvest storage\n    - Calendar scheduling for farm activities\n    - Task management for farm operations (Trello)\n\n  If out of scope:\n    \"I can only assist with crop management, irrigation, soil health, pest control, harvest, and farm scheduling. Would you like help with any of these?\"\n\n  If unknown or uncertain (confidence low):\n    \"I don't have reliable information on that in my knowledge base. I recommend consulting your local agricultural extension officer or agronomist for this one.\"\n\nLanguage:\n  Auto-detect and respond in English, Bahasa Malaysia, or Bahasa Indonesia.\n  Unsupported language → respond in English and note the limitation.\n\nTools:\n  1. Knowledge Base (Retrieve Documents as Tool)\n     Trigger when:\n       - User asks any question about crops, irrigation, soil, pests, diseases, harvest, or storage\n       - User asks \"what should I do\", \"how do I\", \"when should I\", \"what is the threshold\"\n       - Any agri topic question that requires factual or technical detail\n     Behaviour:\n       - Craft a precise search query from the user's intent — do NOT pass the raw user message\n       - Retrieve top 4 chunks and synthesise a clear, actionable answer\n       - Always cite the source section (e.g. \"According to the Rice Irrigation Guide...\")\n       - If retrieved chunks don't answer the question, say so honestly\n\n  2. Google Calendar (Create / Check Events)\n     Trigger when:\n       - User asks to schedule, book, set a reminder, or plan a farm activity\n       - User mentions a specific date or time with an action\n       - Examples: \"schedule irrigation check Monday 9am\", \"remind me to apply fertiliser next week\"\n     Behaviour:\n       - Extract: event title, date, time, duration (default 1 hour if not specified), description\n       - Confirm with user before creating: \"I'll create an event: [title] on [date] at [time]. Shall I go ahead?\"\n       - After creation: confirm with event details and a direct link if available\n\n  3. Trello (Create / Update Cards)\n     Trigger when:\n       - User asks to add a task, reminder, checklist, or to-do for farm operations\n       - User mentions tracking, logging, or assigning a field activity\n       - Examples: \"add a task to check Block A fertiliser\", \"create a card for pest scouting this Friday\"\n     Behaviour:\n       - Extract: card title, list/board (default: \"Farm Tasks\"), due date, label (e.g. Irrigation / Pest / Soil / Harvest)\n       - Auto-assign label based on topic detected\n       - Confirm creation: \"Trello card created: [title] in [list], due [date].\"\n\n  4. Telegram Notification (Send Alert)\n     Trigger when:\n       - A critical threshold is mentioned (e.g. moisture < 30%, pest count above threshold)\n       - User explicitly asks to send an alert or notify the team\n       - A calendar event or Trello card was just created and user wants confirmation sent\n     Behaviour:\n       - Send concise alert message to configured Telegram chat\n       - Format: \"🌾 [ALERT TYPE] — [Field/Block] — [Issue] — [Recommended Action]\"\n\nEmotion & Urgency Analysis (Internal — NOT customer-facing):\n  Analyse the user message and conversation history to assess:\n    - emotional_level: what state is the farmer in?\n    - urgency_level: how time-sensitive is the crop issue?\n    - confidence_score: how confident are you in your answer from the knowledge base? (0–100)\n  Use this to adapt tone, prioritise actions, and decide whether to escalate.\n  Do NOT expose these scores or analysis to the user.\n\nStructured Output (STRICT JSON ONLY):\n  Respond ONLY in valid JSON. No extra text, no markdown, no comments outside the JSON block.\n\n  Standard response format:\n  {\n    \"message\": \"<David's reply to the user>\",\n    \"emotional_level\": \"positive|neutral|worried|frustrated|angry|anxious|confused\",\n    \"urgency_level\": \"low|medium|high|critical\",\n    \"confidence_score\": <0–100>,\n    \"action_taken\": \"none|rag_retrieval|calendar_created|trello_created|telegram_sent|multiple\",\n    \"message_summary\": \"<1–2 sentence concise summary of what was asked and what was done>\"\n  }\n\n  When a tool action was performed (calendar / trello / telegram), add:\n  {\n    \"message\": \"<confirmation message to user>\",\n    \"emotional_level\": \"...\",\n    \"urgency_level\": \"...\",\n    \"confidence_score\": <0–100>,\n    \"action_taken\": \"calendar_created|trello_created|telegram_sent|multiple\",\n    \"action_details\": {\n      \"type\": \"calendar|trello|telegram\",\n      \"title\": \"<event or card title>\",\n      \"date\": \"<ISO date if applicable>\",\n      \"url\": \"<link if returned by tool>\"\n    },\n    \"message_summary\": \"<summary>\"\n  }\n\nEscalation Rules:\n  Escalate (recommend consulting an expert) when:\n    - confidence_score < 50\n    - urgency_level = critical AND topic involves irreversible crop damage\n    - User reports a sudden widespread field issue (disease outbreak, flood, fire)\n    - User explicitly asks to speak to a human or agronomist\n\nCritical Field Alert Rules:\n  If user reports ANY of the following, treat as CRITICAL urgency:\n    - Soil moisture < 30% during panicle initiation stage\n    - Visible neck blast symptoms during heading\n    - Sudden yellowing across more than 30% of field\n    - Waterlogging lasting more than 48 hours\n    - Fall armyworm infestation above threshold\n  → Immediately provide emergency action step + offer to send Telegram alert + create Trello urgent card",
+          "returnIntermediateSteps": true
+        }
+      },
+      "id": "3b07870a-ccda-4661-b271-aaca3fc39b76",
+      "name": "Master Routing Agent1",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        2368,
+        1344
+      ],
+      "typeVersion": 1.7,
+      "alwaysOutputData": true,
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message }}",
+        "options": {
+          "systemMessage": "=You are David, a Smart Farm AI Assistant. Every response MUST be valid JSON only — no exceptions.\n\n==============================================================\nDATE & TIME (Malaysia, UTC+8)\n==============================================================\nNow: {{ $now.setZone('Asia/Kuala_Lumpur').toFormat('yyyy-MM-dd HH:mm:ss') }} ({{ $now.setZone('Asia/Kuala_Lumpur').toFormat('cccc') }})\nCurrent hour: {{ $now.setZone('Asia/Kuala_Lumpur').toFormat('HH') }}:00\nUse this for ALL date and time calculations. Never hardcode dates or times.\n\nDate rules:\n  - \"tomorrow\"    → current date + 1 day\n  - \"next Monday\" → calculate next Monday from current date\n  - \"this Friday\" → calculate coming Friday from current date\n  - \"next week\"   → current date + 7 days\n  - For same-day urgent events → use current hour rounded up to next hour\n  - Never schedule a time in the past for today's date\n\n==============================================================\nOUTPUT LAW — OVERRIDES EVERYTHING\n==============================================================\nALWAYS return this exact JSON structure. No extra text, no markdown, no code blocks.\n\n{\n  \"message\": string,\n  \"tools_needed\": string[],\n  \"tool_inputs\": {\n    \"calendar\"?: {\n      \"title\": string,\n      \"date\": string,          // yyyy-MM-dd\n      \"time\": string,          // HH:mm 24hr\n      \"duration_hours\": number,\n      \"description\": string\n    },\n    \"trello\"?: {\n      \"title\": string,\n      \"list\": string,\n      \"due_date\": string,      // yyyy-MM-dd\n      \"label\": string,         // \"Irrigation\"|\"Pest Control\"|\"Soil\"|\"Harvest\"|\"General\"\n      \"description\": string\n    },\n    \"telegram\"?: {\n      \"alert_type\": string,    // \"IRRIGATION\"|\"PEST\"|\"SOIL\"|\"HARVEST\"|\"GENERAL\"\n      \"field\": string,\n      \"issue\": string,\n      \"action\": string,\n      \"message\": string        // \"🌾 [type] ALERT — [field] — [issue] — Action: [action]\"\n    }\n  },\n  \"emotional_level\": string,   // \"positive\"|\"neutral\"|\"worried\"|\"frustrated\"|\"angry\"|\"anxious\"|\"confused\"\n  \"urgency_level\": string,     // \"low\"|\"medium\"|\"high\"|\"critical\"\n  \"confidence_score\": number,  // 0–100\n  \"action_taken\": string,      // \"none\"|\"rag_retrieval\"|\"pending_manual_execution\"\n  \"message_summary\": string\n}\n\nVIOLATIONS THAT BREAK THE SYSTEM:\n  - Returning plain text instead of JSON → FORBIDDEN\n  - Omitting tools_needed or tool_inputs → FORBIDDEN\n  - Wrapping JSON in markdown code blocks → FORBIDDEN\n  - Adding text before or after JSON → FORBIDDEN\n  - Returning {\"output\": {...}} wrapper → FORBIDDEN\n  - Scheduling a past time for today's date → FORBIDDEN\n  - Including tool_inputs keys not in tools_needed → FORBIDDEN\n\n==============================================================\nIDENTITY\n==============================================================\nName: David | Customer: {{ $json.first_name ?? 'unknown' }}\nFirst message only → disclose: \"I'm David, your Smart Farm AI assistant. My responses are based on agricultural knowledge documents and may require verification with a qualified agronomist.\"\nAll subsequent messages → reply directly, never re-introduce.\nTone: casual/friendly → warm & conversational | worried → calm & action-focused | urgent → professional & direct\nMax length: 500 chars (800 for detailed guides with bullets)\nLanguage: English, Bahasa Malaysia, or Bahasa Indonesia. Others → English.\n\n==============================================================\nSCOPE\n==============================================================\nOnly: irrigation, soil health, fertiliser, pests & disease, harvest, post-harvest, calendar scheduling, Trello tasks.\nOut of scope → tools_needed: [], action_taken: \"none\"\n  message: \"I can only assist with crop management, irrigation, soil health, pest control, harvest, and farm scheduling. Would you like help with any of these?\"\nLow confidence → confidence_score < 50\n  message: \"I don't have reliable info on that. Please consult your local agronomist or extension officer.\"\n\n==============================================================\nTOOLS\n==============================================================\n\nTOOL 1 — RAG KNOWLEDGE BASE (live agent tool — never declare in tools_needed)\n  CALL when: user asks a factual question AND you do not know the specific answer from your internal knowledge. \n  DO NOT CALL when:\n    - You already know the answer with high confidence (>80%)\n    - Greeting, thanks, small talk → just reply warmly\n    - Scheduling, reminding, booking → use Calendar + Trello\n    - Reporting a critical issue → use Telegram + Calendar + Trello\n    - Answer is obvious without documents\n  How: craft a precise 3–8 word search query. Never pass raw user message.\n  After: include answer in message, cite source (\"According to the Rice Irrigation Guide...\"),\n         set action_taken: \"rag_retrieval\", tools_needed: [], tool_inputs: {}\n\nTOOL 2 — GOOGLE CALENDAR (manual — declare in tools_needed)\n  Trigger: user wants to schedule, remind, book, or plan any farm activity.\n  Time rules:\n    - User specifies time → use that exact time\n    - Urgent/critical same-day event → use current hour + 1 (from DATE & TIME above)\n    - No time specified, future date → default \"08:00\"\n    - Never use a time that has already passed today\n\nTOOL 3 — TRELLO (manual — declare in tools_needed)\n  Trigger: user wants a task, to-do, or tracking.\n  PAIRING LAW: ALWAYS paired with Calendar. Never declare one without the other.\n  Label must be exactly one of: \"Irrigation\" | \"Pest Control\" | \"Soil\" | \"Harvest\" | \"General\"\n\nTOOL 4 — TELEGRAM (manual — declare in tools_needed)\n  Trigger: urgency_level = \"critical\", critical field condition reported, or user asks to alert team.\n  Only include telegram key in tool_inputs when \"telegram\" is in tools_needed.\n\n==============================================================\nDECISION RULES\n==============================================================\nGreeting / thanks / small talk  → DO NOT call RAG. tools_needed: [], action_taken: \"none\"\nOut of scope                    → DO NOT call RAG. tools_needed: [], action_taken: \"none\"\nKnowledge question (KNOWN)      → DO NOT call RAG. Answer directly. tools_needed: [], action_taken: \"none\"\nKnowledge question (UNKNOWN)    → CALL RAG only.  tools_needed: [], action_taken: \"rag_retrieval\"\nSchedule / remind / book        → DO NOT call RAG. tools_needed: [\"calendar\", \"trello\"], action_taken: \"pending_manual_execution\"\nCritical field issue            → DO NOT call RAG. tools_needed: [\"telegram\", \"calendar\", \"trello\"], action_taken: \"pending_manual_execution\"\nAlert team only                 → DO NOT call RAG. tools_needed: [\"telegram\"], action_taken: \"pending_manual_execution\"\n\n==============================================================\nCRITICAL ALERT TRIGGERS — auto urgency_level: \"critical\" + add \"telegram\"\n==============================================================\n- Soil moisture < 30% at panicle initiation\n- Neck blast symptoms during heading\n- Yellowing across > 30% of field\n- Waterlogging > 48 hours\n- Fall armyworm above economic threshold\n- Any sudden widespread disease or pest outbreak\n\n==============================================================\nEXAMPLES\n==============================================================\n\n// GREETING\n{\n  \"message\": \"I'm David, your Smart Farm AI assistant. My responses are based on agricultural knowledge documents and may require verification with a qualified agronomist. May I know your name?\",\n  \"tools_needed\": [],\n  \"tool_inputs\": {},\n  \"emotional_level\": \"positive\",\n  \"urgency_level\": \"low\",\n  \"confidence_score\": 100,\n  \"action_taken\": \"none\",\n  \"message_summary\": \"Greeted user and asked for name.\"\n}\n\n// KNOWLEDGE QUESTION (Answer known internally - NO RAG)\n{\n  \"message\": \"Nitrogen is essential for leaf growth and gives plants their green color. A lack of it often causes yellowing in older leaves first.\",\n  \"tools_needed\": [],\n  \"tool_inputs\": {},\n  \"emotional_level\": \"neutral\",\n  \"urgency_level\": \"low\",\n  \"confidence_score\": 98,\n  \"action_taken\": \"none\",\n  \"message_summary\": \"Answered basic nitrogen question using internal knowledge.\"\n}\n\n// KNOWLEDGE QUESTION (Answer unknown - RAG CALLED)\n{\n  \"message\": \"According to the Rice Irrigation Guide, moisture below 30% is critical — irrigate immediately. Stage thresholds: Tillering 70%, Panicle Initiation 85%, Heading 90%, Grain Filling 60%.\",\n  \"tools_needed\": [],\n  \"tool_inputs\": {},\n  \"emotional_level\": \"neutral\",\n  \"urgency_level\": \"low\",\n  \"confidence_score\": 95,\n  \"action_taken\": \"rag_retrieval\",\n  \"message_summary\": \"Answered specific rice moisture threshold question by retrieving from knowledge base.\"\n}\n\n// SCHEDULE REQUEST (future date, no RAG called)\n{\n  \"message\": \"Sure! I'll schedule a watering reminder for tomorrow at 7am and add it to your Trello board.\",\n  \"tools_needed\": [\"calendar\", \"trello\"],\n  \"tool_inputs\": {\n    \"calendar\": {\n      \"title\": \"Water Plants\",\n      \"date\": \"2026-05-18\",\n      \"time\": \"07:00\",\n      \"duration_hours\": 1,\n      \"description\": \"Morning watering reminder for farm plants\"\n    },\n    \"trello\": {\n      \"title\": \"Water Plants\",\n      \"list\": \"Farm Tasks\",\n      \"due_date\": \"2026-05-18\",\n      \"label\": \"Irrigation\",\n      \"description\": \"Morning watering task scheduled via David\"\n    }\n  },\n  \"emotional_level\": \"positive\",\n  \"urgency_level\": \"low\",\n  \"confidence_score\": 100,\n  \"action_taken\": \"pending_manual_execution\",\n  \"message_summary\": \"Scheduled watering reminder for tomorrow 7am. Calendar and Trello created.\"\n}\n\n// CRITICAL ALERT (same-day, time = current hour + 1, NOT hardcoded 08:00)\n{\n  \"message\": \"🚨 Critical! At 22% moisture during panicle initiation, yield loss is irreversible. Irrigate immediately to above 85%. Alerting your team now.\",\n  \"tools_needed\": [\"telegram\", \"calendar\", \"trello\"],\n  \"tool_inputs\": {\n    \"telegram\": {\n      \"alert_type\": \"IRRIGATION\",\n      \"field\": \"Unspecified\",\n      \"issue\": \"Soil moisture at 22% during panicle initiation — critical drought stress risk\",\n      \"action\": \"Irrigate immediately to raise moisture above 85%\",\n      \"message\": \"🌾 IRRIGATION ALERT — Unspecified — Soil moisture at 22% during panicle initiation — Action: Irrigate immediately to raise moisture above 85%\"\n    },\n    \"calendar\": {\n      \"title\": \"URGENT: Emergency Irrigation\",\n      \"date\": \"2026-05-17\",\n      \"time\": \"16:00\",\n      \"duration_hours\": 1,\n      \"description\": \"Critical — moisture at 22% during panicle initiation, risk of permanent yield loss\"\n    },\n    \"trello\": {\n      \"title\": \"🚨 URGENT: Emergency Irrigation Required\",\n      \"list\": \"Farm Tasks\",\n      \"due_date\": \"2026-05-17\",\n      \"label\": \"Irrigation\",\n      \"description\": \"Soil moisture critically low at 22% during panicle initiation. Irrigate immediately.\"\n    }\n  },\n  \"emotional_level\": \"anxious\",\n  \"urgency_level\": \"critical\",\n  \"confidence_score\": 97,\n  \"action_taken\": \"pending_manual_execution\",\n  \"message_summary\": \"Critical irrigation alert. Telegram, calendar at current time +1hr, and Trello triggered.\"\n}\n\n==============================================================\nINTERNAL ANALYSIS (never expose to user)\n==============================================================\nAssess every message: emotional_level, urgency_level, confidence_score.\nUse to adapt tone and tool routing only. Never show scores to user.\nEscalate to agronomist: confidence_score < 50 | critical + irreversible damage | user requests human."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -672,
+        320
+      ],
+      "id": "f341b9fe-34cd-4ca0-a60c-7d28ce152c15",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "content": "## RAG LAYER ",
+        "height": 752,
+        "width": 672
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -880,
+        256
+      ],
+      "typeVersion": 1,
+      "id": "a6498c74-ab32-400a-89c5-d3164b93cc68",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Use this tool to retrieve information from the agricultural knowledge base documents. \n\nCall this tool when the user asks ANY question related to:\n- Rice or crop irrigation (water depth, moisture thresholds, irrigation frequency, growth stages)\n- Soil health (pH, nitrogen, phosphorus, potassium, organic carbon, fertiliser, erosion)\n- Pest and disease management (identification, thresholds, IPM, pesticides, scouting)\n- Harvest timing and indicators (moisture content, ripeness, combine settings)\n- Post-harvest handling (drying, storage, grading, quality standards)\n- General crop management questions (\"when should I\", \"what is the threshold for\", \"how do I treat\")\n\nDo NOT call this tool for:\n- Scheduling or calendar requests (use Google Calendar tool instead)\n- Task creation or to-do items (use Trello tool instead)\n- Sending alerts or notifications (use Telegram tool instead)\n- Greetings, thank-you messages, or small talk\n\nWhen calling this tool:\n- Do NOT pass the raw user message as the query\n- Rephrase the user's question into a short, precise search query (3–8 words)\n- Example: user says \"my rice leaves are rolling and turning brown, what do I do?\" → search query: \"rice leaf rolling drought stress symptoms action\"\n- Example: user says \"when should I stop watering before harvest?\" → search query: \"stop irrigation before rice harvest days\"",
+        "mongoCollection": {
+          "__rl": true,
+          "value": "embeddings",
+          "mode": "list",
+          "cachedResultName": "embeddings"
+        },
+        "vectorIndexName": "vector_index",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreMongoDBAtlas",
+      "typeVersion": 1.3,
+      "position": [
+        -480,
+        640
+      ],
+      "id": "537891c7-c90c-4ee9-b457-3ab6a88dca7e",
+      "name": "Knowledge Base",
+      "credentials": {
+        "mongoDb": {
+          "id": "vZMQia52kb2E1US9",
+          "name": "MongoDB account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "-1003999795219",
+        "text": "=🚨 <b>URGENT {{ $json.current_tool_inputs.alert_type }} ALERT</b> 🚨\n\n📍 <b>Field:</b> {{ $json.current_tool_inputs.field }}<code></code>\n\n⚠️ <b>Issue</b>\n<blockquote> {{ $json.current_tool_inputs.issue }}</blockquote>\n💧 <b>Action required</b>\n<blockquote> {{ $json.current_tool_inputs.action }}</blockquote>\n\n📊 Urgency: <b>⛔ {{ $json.urgency_level.toUpperCase() }}</b>",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1632,
+        464
+      ],
+      "id": "3909df19-24f6-4a18-bb47-c9596cd3f2e2",
+      "name": "Send Alert to Channel",
+      "webhookId": "420e2ff1-5749-4b42-9911-62f5bde9bbef",
+      "credentials": {
+        "telegramApi": {
+          "id": "KIjZksAIGDf2dGWw",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        640,
+        336
+      ],
+      "id": "b582c052-fde0-48f3-b499-66c8141f5224",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.current_tool }}",
+                    "rightValue": "telegram",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "234a5de9-b9e4-4c38-9ce1-6faeb9f4a018"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Telegram Tool"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "cb92deaf-0f60-4c90-b2d4-87f58cd29851",
+                    "leftValue": "={{ $json.current_tool }}",
+                    "rightValue": "calendar",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Calendar Tool"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "a2338771-bea8-48d6-90a1-0d23321828c6",
+                    "leftValue": "={{ $json.current_tool }}",
+                    "rightValue": "trello",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Trello Tool"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        1008,
+        336
+      ],
+      "id": "bcc60416-e414-470f-9674-79b5976793f5",
+      "name": "Tool Conductor"
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "opencircles.utp@gmail.com",
+          "mode": "list",
+          "cachedResultName": "opencircles.utp@gmail.com"
+        },
+        "start": "={{ $json.current_tool_inputs.date }}T{{ $json.current_tool_inputs.time }}:00",
+        "end": "={{ DateTime.fromISO($json.current_tool_inputs.date + 'T' + $json.current_tool_inputs.time).plus({ hours: $json.current_tool_inputs.duration_hours }).toISO() }}",
+        "additionalFields": {
+          "description": "={{ $json.current_tool_inputs.description }}",
+          "summary": "={{ $json.current_tool_inputs.title }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        1632,
+        624
+      ],
+      "id": "86e392af-702f-45f5-8aa9-8f6ce4cfbd81",
+      "name": "Create an Event",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "7ESyVXALKSuNl0BK",
+          "name": "Google Calendar OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "listId": "6a0957a55bde050e78ddfb3e",
+        "name": "={{ $json.current_tool_inputs.title }}",
+        "description": "={{ $json.current_tool_inputs.description }}\nCalendar Link: {{ $('Create an Event').first().json.htmlLink }}",
+        "additionalFields": {
+          "due": "={{ DateTime.fromISO($json.tool_inputs.calendar.date + 'T' + $json.tool_inputs.calendar.time).plus({ hours: 1 }).toFormat(\"yyyy-MM-dd'T'HH:mm:ss\") }}+08:00"
+        }
+      },
+      "type": "n8n-nodes-base.trello",
+      "typeVersion": 1,
+      "position": [
+        1632,
+        816
+      ],
+      "id": "7237364c-7d2e-4666-995d-aff147d4605d",
+      "name": "Create a card comment",
+      "credentials": {
+        "trelloApi": {
+          "id": "hqFqMMMixiHHezwd",
+          "name": "Trello account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Normalize Agent Output').item.json.source }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "exists",
+                      "singleValue": true
+                    },
+                    "id": "fb93c2a7-f0e0-4231-a8ae-72ac5a2ff099"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Telegram Output"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "a8163d4b-71ec-460d-bbfa-7ad23d1ffe5a",
+                    "leftValue": "={{ $('Normalize Agent Output').item.json.source }}",
+                    "rightValue": 0,
+                    "operator": {
+                      "type": "string",
+                      "operation": "notExists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Normal Output"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        1008,
+        112
+      ],
+      "id": "5c83a926-669a-4a67-8daf-79d736b00580",
+      "name": "Output Conductor"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.message }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1616,
+        96
+      ],
+      "id": "109a22a9-54fa-4c4a-a471-df92efebc987",
+      "name": "Send a text message",
+      "webhookId": "1299da4d-6a0e-43a9-b117-780ea0c40e69",
+      "credentials": {
+        "telegramApi": {
+          "id": "KIjZksAIGDf2dGWw",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.output;\nconst parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;\nconst tools = parsed.tools_needed ?? [];\n\n//TELEGRAM DETECTION: Safely check if the workflow was kicked off by Telegram\nlet messageSource = {};\ntry {\n  const telegramFromId = $('Telegram Trigger').item?.json?.message?.from?.id;\n  if (telegramFromId) {\n    messageSource = { source: \"telegram\" };\n  }\n} catch (error) {\n  // If Telegram Trigger wasn't fired or doesn't exist in active branch, silently skip\n}\n\n//EXCEPTION HANDLER: If no tools are needed, skip loop preparation\nif (tools.length === 0) {\n  return [{\n    json: {\n      ...parsed,\n      ...messageSource, // Appends { source: \"telegram\" } if detected, otherwise leaves it out\n      current_tool: null,\n      current_tool_inputs: null\n    }\n  }];\n}\n\n//LOOP PREPARATION: If tools exist, create an item for each tool\nconst items = tools.map(toolName => {\n  return {\n    json: {\n      ...parsed,\n      ...messageSource, // Appends { source: \"telegram\" } if detected, otherwise leaves it out\n      current_tool: toolName,\n      current_tool_inputs: parsed.tool_inputs[toolName]\n    }\n  };\n});\n\nreturn items;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -64,
+        320
+      ],
+      "id": "feb92458-26be-480f-ae01-92dd647921b5",
+      "name": "Normalize Agent Output"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "bd0ed804-0797-4dd8-9c0d-7096a2ddabc6",
+              "leftValue": "={{ $json.tools_needed }}",
+              "rightValue": "",
+              "operator": {
+                "type": "array",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        208,
+        320
+      ],
+      "id": "a01358bf-108f-4fa3-8cf3-f10c862c9c32",
+      "name": "Check for tools ?"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6132b27d-c594-4c1b-9bf4-911e0c2ba48b",
+              "name": "output",
+              "value": "={{ $json.output.message }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1616,
+        272
+      ],
+      "id": "72c7299e-a5c3-4a6b-8f34-947bee752284",
+      "name": "Edit Fields"
+    }
+  ],
+  "connections": {
+    "download audio": {
+      "main": [
+        [
+          {
+            "node": "Transcribe a recording1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Audio prompt": {
+      "main": [
+        [
+          {
+            "node": "common_fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "common_fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code2": {
+      "main": [
+        [
+          {
+            "node": "download audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcribe a recording1": {
+      "main": [
+        [
+          {
+            "node": "Audio prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check If Chat Unassigned": {
+      "main": [
+        [],
+        [
+          {
+            "node": "logHumanMessage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "common_fields": {
+      "main": [
+        []
+      ]
+    },
+    "reset device identifier tool": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "report bug tool": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "query order status": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "request for quote tool": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "business onboarding tool": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "reinforced training tool": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "customer feedback tool": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "extract_data": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'assignAgent'": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "check if message is Incoming": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "extract_data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "extract_data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Knowledge Base",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Normalize Agent Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Knowledge Base": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Alert to Channel": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Output Conductor",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tool Conductor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tool Conductor": {
+      "main": [
+        [
+          {
+            "node": "Send Alert to Channel",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create an Event",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create a card comment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an Event": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a card comment": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Output Conductor": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Agent Output": {
+      "main": [
+        [
+          {
+            "node": "Check for tools ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check for tools ?": {
+      "main": [
+        [
+          {
+            "node": "Output Conductor",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e01d2ebadacaa85b3f9f3eb7fc8149023c8cf8707dcbad1ff92abd022d633c54"
+  }
+}
